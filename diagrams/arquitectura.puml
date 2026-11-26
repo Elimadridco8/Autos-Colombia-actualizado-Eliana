@@ -1,0 +1,11 @@
+@startuml
+actor Operador
+rectangle "Frontend Angular" as FE
+rectangle "API REST FastAPI\nPydantic + reglas de negocio" as API
+rectangle "Persistencia SQLAlchemy" as ORM
+database "SQLite\n(MySQL en diseño)" as DB
+Operador --> FE
+FE --> API : HTTP/JSON
+API --> ORM
+ORM --> DB
+@enduml

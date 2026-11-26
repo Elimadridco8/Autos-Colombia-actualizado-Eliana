@@ -1,0 +1,16 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Usuario { +id: int +nombre: string +documento: string +telefono: string +correo: string +rol: string +activo: bool }
+class Vehiculo { +id: int +placa: string +tipo: string +marca: string +color: string +owner_id: int }
+class Celda { +id: int +codigo: string +tipo: string +activa: bool +ocupada: bool }
+class SesionParqueo { +id: int +entrada: datetime +salida: datetime +duracion_minutos: int +valor_cop: int +comprobante: string }
+class Novedad { +id: int +fecha: datetime +categoria: string +descripcion: text +estado: string }
+class Mensualidad { +id: int +periodo_inicio: date +periodo_fin: date +valor_cop: int +estado: string +fecha_pago: datetime }
+Usuario "1" -- "0..*" Vehiculo : propietario
+Vehiculo "1" -- "0..*" SesionParqueo : movimientos
+Celda "1" -- "0..*" SesionParqueo : asignaciones históricas
+Vehiculo "1" -- "0..*" Novedad : presenta
+Usuario "0..1" -- "0..*" Novedad : reporta
+Usuario "1" -- "0..*" Mensualidad : paga
+Vehiculo "1" -- "0..*" Mensualidad : asociado
+@enduml
